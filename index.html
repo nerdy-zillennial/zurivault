@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZURI VAULT — Afrocentric Fashion, Beadwork &amp; Fine Art</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Typography: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            canvas: '#FAF7F2',
+            paper: '#FFFDF9',
+            espresso: '#161310',
+            gold: '#C58B2B',
+            terracotta: '#C44D29',
+            cobalt: '#1D3E8A',
+          },
+          boxShadow: {
+            boutique: '0 24px 60px -18px rgba(22, 19, 16, 0.14)',
+            card: '0 10px 30px -12px rgba(22, 19, 16, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #FAF7F2;
+      color: #161310;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Smooth Page Fade-In Transition */
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-view {
+      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Perspective Runway Model Transitions */
+    .runway-slot {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.5s ease,
+                  filter 0.5s ease;
+      will-change: transform, opacity, filter;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .active-model-float {
+      animation: subtleFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes hotspotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(196, 77, 41, 0.65); }
+      70% { box-shadow: 0 0 0 13px rgba(196, 77, 41, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(196, 77, 41, 0); }
+    }
+
+    .hotspot-ring {
+      animation: hotspotPulse 2.1s infinite;
+    }
+
+    /* Realistic Gallery Canvas Drop Shadow */
+    .gallery-canvas-shadow {
+      box-shadow:
+        0 26px 46px -14px rgba(22, 19, 16, 0.42),
+        0 8px 18px -6px rgba(22, 19, 16, 0.24);
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8CFC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8AD9E;
+    }
+
+    /* Hide scrollbar for mobile nav strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-canvas text-espresso antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY REFINED HEADER (MULTI-PAGE NAVIGATION + VAULT BAG)             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8">
+      <div class="h-16 sm:h-20 flex items-center justify-between gap-4">
+
+        <!-- Left Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-[11px] font-bold uppercase tracking-[0.18em]">
+          <button type="button" onclick="navigateTo('runway')" data-nav="runway" class="nav-link py-1 border-b-2 border-transparent transition-all cursor-pointer">
+            Runway
+          </button>
+          <button type="button" onclick="navigateTo('beadwork')" data-nav="beadwork" class="nav-link py-1 border-b-2 border-transparent transition-all cursor-pointer">
+            Beadwork &amp; Bags
+          </button>
+          <button type="button" onclick="navigateTo('art')" data-nav="art" class="nav-link py-1 border-b-2 border-transparent transition-all cursor-pointer">
+            Art Spaces
+          </button>
+          <button type="button" onclick="navigateTo('vault')" data-nav="vault" class="nav-link py-1 border-b-2 border-transparent transition-all cursor-pointer">
+            The Vault
+          </button>
+        </nav>
+
+        <!-- Centered Luxury Wordmark (Strictly ZURI VAULT) -->
+        <button
+          type="button"
+          onclick="navigateTo('runway')"
+          class="text-left lg:text-center focus:outline-none group cursor-pointer"
+        >
+          <span class="font-editorial text-2xl sm:text-3xl font-semibold tracking-[0.18em] uppercase text-espresso group-hover:text-terracotta transition-colors">
+            ZURI VAULT
+          </span>
+        </button>
+
+        <!-- Right Controls: Vault Bag Button -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="toggleVaultBag(true)"
+            class="inline-flex items-center gap-2.5 bg-espresso hover:bg-terracotta text-paper px-4 sm:px-5 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] shadow-sm transition-all cursor-pointer active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Vault Bag</span>
+            <span
+              id="header-bag-count"
+              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-espresso text-[11px] font-extrabold"
+            >
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Page Switcher Bar -->
+      <nav aria-label="Mobile Navigation" class="flex lg:hidden items-center justify-between gap-2 pb-3 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="navigateTo('runway')" data-mnav="runway" class="mnav-link shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] transition-all cursor-pointer">
+          Runway
+        </button>
+        <button type="button" onclick="navigateTo('beadwork')" data-mnav="beadwork" class="mnav-link shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] transition-all cursor-pointer">
+          Beadwork &amp; Bags
+        </button>
+        <button type="button" onclick="navigateTo('art')" data-mnav="art" class="mnav-link shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] transition-all cursor-pointer">
+          Art Spaces
+        </button>
+        <button type="button" onclick="navigateTo('vault')" data-mnav="vault" class="mnav-link shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] transition-all cursor-pointer">
+          The Vault
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MULTI-PAGE VIEWPORT                                              -->
+  <!-- ===================================================================== -->
+  <main class="flex-1">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: RUNWAY (DEFAULT LANDING PAGE)                               -->
+    <!-- =================================================================== -->
+    <section id="page-runway" class="page-view">
+      <div class="bg-gradient-to-b from-paper via-[#FAF7F2] to-[#F3ECE1] border-b border-espresso/10">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-8 pt-6 pb-8 lg:py-10">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[600px] lg:min-h-[660px]">
+
+            <!-- Left Editorial Story Column (4 Cols) -->
+            <div class="lg:col-span-4 flex flex-col justify-between h-full z-20 space-y-6">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta mb-2">
+                  The Boutique Entrance • Season Capsule
+                </p>
+                <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-medium leading-[1.03] text-espresso">
+                  Crafted for <span class="italic font-normal text-terracotta">presence</span>
+                </h1>
+                <p class="mt-3 text-sm text-espresso/75 leading-relaxed">
+                  Walk our curated runway. Click any look in the lineup or tap the glowing pins to inspect dresses, handcrafted beaded bags, necklaces, and wristbands.
+                </p>
+              </div>
+
+              <!-- Active Look Editorial Card -->
+              <div class="pt-5 border-t border-espresso/12 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-baseline gap-2.5">
+                    <span id="runway-look-num" class="font-editorial text-3xl font-semibold text-terracotta">01</span>
+                    <span id="runway-look-count" class="text-xs font-bold tracking-[0.18em] text-espresso/45">/ 04</span>
+                  </div>
+                  <span id="runway-look-occasion" class="px-3 py-1 rounded-full bg-gold/15 text-espresso text-[10px] font-extrabold uppercase tracking-[0.16em]">
+                    Owambe
+                  </span>
+                </div>
+
+                <h2 id="runway-look-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso leading-tight">
+                  Midnight Sequin &amp; Ankara Train
+                </h2>
+                <p id="runway-look-story" class="text-xs sm:text-sm text-espresso/75 leading-relaxed">
+                  One-shoulder black sequin column gown crowned with a vibrant yellow, red, and obsidian Ankara ruffled cape train, styled with a royal cobalt beaded bag and multi-strand choker.
+                </p>
+
+                <!-- 4-Piece Naira Total -->
+                <div class="flex items-center justify-between py-3 px-4 rounded-2xl bg-paper border border-espresso/10">
+                  <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-espresso/55">Complete 4-Piece Look</span>
+                  <span id="runway-look-total" class="text-lg font-extrabold text-espresso">₦760,000</span>
+                </div>
+
+                <!-- Primary Actions -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onclick="openEditDrawer()"
+                    class="flex-1 sm:flex-none px-6 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-paper text-[11px] font-bold uppercase tracking-[0.16em] shadow-md transition-all cursor-pointer active:scale-95"
+                  >
+                    See The Prices
+                  </button>
+                  <button
+                    type="button"
+                    onclick="raidCurrentLook()"
+                    class="flex-1 sm:flex-none px-5 py-3.5 rounded-full border border-espresso/25 hover:border-espresso hover:bg-paper text-espresso text-[11px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer active:scale-95"
+                  >
+                    + Raid Full Look
+                  </button>
+                </div>
+              </div>
+
+              <!-- Prev / Next Arrows -->
+              <div class="flex items-center justify-between pt-4 border-t border-espresso/10">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-espresso/50">Step Through Looks</span>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="stepRunway(-1)"
+                    aria-label="Previous Look"
+                    class="w-10 h-10 rounded-full border border-espresso/20 hover:bg-espresso hover:text-paper flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    onclick="stepRunway(1)"
+                    aria-label="Next Look"
+                    class="w-10 h-10 rounded-full border border-espresso/20 hover:bg-espresso hover:text-paper flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Perspective Runway Stage (8 Cols) -->
+            <div class="lg:col-span-8 relative h-[500px] sm:h-[580px] lg:h-[630px] flex items-end select-none overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF5EC] to-[#EFE6D7] border border-espresso/10 shadow-boutique">
+              <!-- Subtle Studio Floor Shadow -->
+              <div class="pointer-events-none absolute bottom-5 left-6 right-6 h-12 bg-espresso/10 rounded-full blur-2xl"></div>
+
+              <!-- Receding Perspective Lineup Container -->
+              <div id="runway-stage" class="relative w-full h-full"></div>
+
+              <!-- Floating Active Hotspot Inspector Pill -->
+              <div
+                id="runway-pin-pill"
+                class="absolute bottom-4 right-4 left-4 sm:left-auto z-30 bg-paper/95 backdrop-blur-md border border-espresso/15 rounded-2xl p-3.5 sm:p-4 shadow-xl sm:max-w-xs w-auto sm:w-full flex items-center justify-between gap-3"
+              >
+                <div class="min-w-0">
+                  <span id="pin-pill-cat" class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">
+                    Beaded Bag
+                  </span>
+                  <p id="pin-pill-name" class="text-xs sm:text-sm font-bold text-espresso truncate">
+                    Royal Cobalt Marbled Beaded Bag
+                  </p>
+                  <p id="pin-pill-price" class="text-xs font-extrabold text-espresso/80 mt-0.5">₦145,000</p>
+                </div>
+                <button
+                  id="pin-pill-add"
+                  type="button"
+                  class="shrink-0 px-3.5 py-2 rounded-full bg-espresso hover:bg-terracotta text-paper text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Occasion Filter Bar -->
+          <div class="mt-7 pt-5 border-t border-espresso/10 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onclick="setRunwayFilter('ALL')" data-rfilter="ALL" class="rfilter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition-all cursor-pointer">
+              Everyone
+            </button>
+            <button type="button" onclick="setRunwayFilter('Owambe')" data-rfilter="Owambe" class="rfilter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition-all cursor-pointer">
+              Owambe
+            </button>
+            <button type="button" onclick="setRunwayFilter('Evening')" data-rfilter="Evening" class="rfilter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition-all cursor-pointer">
+              Evening
+            </button>
+            <button type="button" onclick="setRunwayFilter('Dinner')" data-rfilter="Dinner" class="rfilter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition-all cursor-pointer">
+              Dinner
+            </button>
+            <button type="button" onclick="setRunwayFilter('Celebration')" data-rfilter="Celebration" class="rfilter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition-all cursor-pointer">
+              Celebration
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Boutique Invitation Strip (Cross-Page Entry Cards) -->
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button
+            type="button"
+            onclick="navigateTo('beadwork')"
+            class="group text-left p-6 sm:p-8 rounded-3xl bg-paper border border-espresso/10 hover:border-terracotta/40 shadow-card transition-all flex items-center justify-between gap-4 cursor-pointer"
+          >
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-terracotta">Handcrafted Accessories</span>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-1">Beadwork &amp; Bags Studio</h3>
+              <p class="text-xs sm:text-sm text-espresso/65 mt-1.5">Pair dresses with sculptural beaded bags, matching wristbands, and necklaces.</p>
+            </div>
+            <span class="w-11 h-11 rounded-full bg-canvas group-hover:bg-espresso group-hover:text-paper flex items-center justify-center shrink-0 transition-colors">→</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('art')"
+            class="group text-left p-6 sm:p-8 rounded-3xl bg-paper border border-espresso/10 hover:border-gold/50 shadow-card transition-all flex items-center justify-between gap-4 cursor-pointer"
+          >
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gold">Curated Interiors</span>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-1">Art Spaces Visualizer</h3>
+              <p class="text-xs sm:text-sm text-espresso/65 mt-1.5">Preview original Afrocentric paintings on real room walls with custom paint tones.</p>
+            </div>
+            <span class="w-11 h-11 rounded-full bg-canvas group-hover:bg-espresso group-hover:text-paper flex items-center justify-center shrink-0 transition-colors">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: BEADWORK & BAGS (SHOWROOM + MIX & MATCH PAIRING STUDIO)     -->
+    <!-- =================================================================== -->
+    <section id="page-beadwork" class="page-view hidden">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-14">
+
+        <!-- Page Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-espresso/10 pb-8">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta mb-2">
+              Artisan Craftsmanship • Limited Runs
+            </p>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-medium text-espresso">
+              Beadwork &amp; <span class="italic">Signature Bags</span>
+            </h1>
+            <p class="mt-2.5 text-sm text-espresso/75 max-w-2xl">
+              Every handbag, wristband, and collar necklace is hand-strung bead by bead using luminous Czech glass beads, iridescent capiz shell discs, and natural bamboo handles.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="document.getElementById('pairing-studio').scrollIntoView({ behavior: 'smooth' })"
+            class="self-start md:self-auto px-6 py-3 rounded-full bg-espresso hover:bg-terracotta text-paper text-[11px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+          >
+            Try Mix &amp; Match Studio ↓
+          </button>
+        </div>
+
+        <!-- Editorial Accessories Gallery -->
+        <div id="beadwork-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+        <!-- Interactive "Style Your Pairing" Studio -->
+        <div id="pairing-studio" class="bg-paper rounded-3xl border border-espresso/10 shadow-boutique p-6 sm:p-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-espresso/10">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gold/15 text-espresso text-[10px] font-extrabold uppercase tracking-[0.18em] mb-2">
+                Interactive Styling Table
+              </span>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso">
+                Style Your <span class="italic text-terracotta">Custom Pairing</span>
+              </h2>
+              <p class="text-sm text-espresso/70 mt-1">
+                Select a dress, pair it with a handcrafted beaded bag, and finish with a matching wristband or necklace.
+              </p>
+            </div>
+            <div class="flex items-center gap-4 bg-canvas px-5 py-3.5 rounded-2xl border border-espresso/10">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-espresso/55 block">Combined Trio Total</span>
+                <span id="pairing-total-price" class="text-xl sm:text-2xl font-extrabold text-espresso">₦675,000</span>
+              </div>
+              <button
+                type="button"
+                onclick="addCustomPairingToBag()"
+                class="px-5 py-3 rounded-full bg-terracotta hover:bg-espresso text-paper text-[11px] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+              >
+                + Add Trio to Vault Bag
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Column Visual Pairing Preview -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <!-- Slot 1: Dress -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-espresso/60">1. Choose Dress</span>
+                <span id="pair-dress-price" class="text-xs font-extrabold text-espresso">₦485,000</span>
+              </div>
+              <div id="pair-dress-preview" class="aspect-[4/5] rounded-2xl overflow-hidden border border-espresso/10 bg-canvas"></div>
+              <select
+                id="pair-dress-select"
+                onchange="updatePairing('dress', this.value)"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-espresso/15 text-xs font-bold text-espresso focus:outline-none focus:border-terracotta cursor-pointer"
+              ></select>
+            </div>
+
+            <!-- Slot 2: Beaded Bag -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-espresso/60">2. Choose Beaded Bag</span>
+                <span id="pair-bag-price" class="text-xs font-extrabold text-espresso">₦145,000</span>
+              </div>
+              <div id="pair-bag-preview" class="aspect-[4/5] rounded-2xl overflow-hidden border border-espresso/10 bg-canvas"></div>
+              <select
+                id="pair-bag-select"
+                onchange="updatePairing('bag', this.value)"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-espresso/15 text-xs font-bold text-espresso focus:outline-none focus:border-terracotta cursor-pointer"
+              ></select>
+            </div>
+
+            <!-- Slot 3: Wristband / Necklace -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-espresso/60">3. Wristband / Necklace</span>
+                <span id="pair-jewel-price" class="text-xs font-extrabold text-espresso">₦45,000</span>
+              </div>
+              <div id="pair-jewel-preview" class="aspect-[4/5] rounded-2xl overflow-hidden border border-espresso/10 bg-canvas"></div>
+              <select
+                id="pair-jewel-select"
+                onchange="updatePairing('jewel', this.value)"
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-espresso/15 text-xs font-bold text-espresso focus:outline-none focus:border-terracotta cursor-pointer"
+              ></select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: ART SPACES (INTERACTIVE WALL ART & ROOM VISUALIZER)         -->
+    <!-- =================================================================== -->
+    <section id="page-art" class="page-view hidden">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14">
+
+        <!-- Header & Room Architecture Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta mb-2">
+              Curated Wall Art • Interior Visualizer
+            </p>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-medium text-espresso">
+              Art in <span class="italic">Living Spaces</span>
+            </h1>
+            <p class="mt-2 text-sm text-espresso/75 max-w-2xl">
+              Experience how Zuri Vault original canvases transform real rooms. Switch interior architectures, test wall paint tones, change frame finishes, and scale canvas dimensions live.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 bg-paper p-1.5 rounded-full border border-espresso/12 shadow-xs">
+            <button type="button" onclick="setArtRoom('living')" data-artroom="living" class="artroom-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">
+              Modern Living Room
+            </button>
+            <button type="button" onclick="setArtRoom('dining')" data-artroom="dining" class="artroom-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">
+              Sunlit Dining Space
+            </button>
+            <button type="button" onclick="setArtRoom('lounge')" data-artroom="lounge" class="artroom-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">
+              Collector Lounge
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left: Interactive Room Stage (7 Cols) -->
+          <div class="lg:col-span-7 space-y-4">
+            <div
+              id="art-room-stage"
+              class="relative aspect-[16/10] w-full rounded-3xl overflow-hidden border border-espresso/10 shadow-boutique transition-colors duration-500"
+            >
+              <!-- Rendered dynamically by renderArtSpaces() -->
+            </div>
+
+            <!-- Wall Paint Tone & Frame Finish Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-paper px-5 py-4 rounded-2xl border border-espresso/10 flex items-center justify-between gap-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-espresso/60">Wall Tone</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="setWallColor('#8E9296')" title="Gallery Concrete Grey" class="w-6 h-6 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform" style="background:#8E9296"></button>
+                  <button type="button" onclick="setWallColor('#EFE6D8')" title="Warm Sand" class="w-6 h-6 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform" style="background:#EFE6D8"></button>
+                  <button type="button" onclick="setWallColor('#C46345')" title="Terracotta Clay" class="w-6 h-6 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform" style="background:#C46345"></button>
+                  <button type="button" onclick="setWallColor('#1D325C')" title="Deep Indigo" class="w-6 h-6 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform" style="background:#1D325C"></button>
+                  <button type="button" onclick="setWallColor('#3F544B')" title="Botanical Sage" class="w-6 h-6 rounded-full border-2 border-white shadow-sm cursor-pointer hover:scale-110 transition-transform" style="background:#3F544B"></button>
+                </div>
+              </div>
+
+              <div class="bg-paper px-5 py-4 rounded-2xl border border-espresso/10 flex items-center justify-between gap-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-espresso/60">Frame</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="setFrameFinish('white')" data-frame="white" class="frame-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer">White</button>
+                  <button type="button" onclick="setFrameFinish('espresso')" data-frame="espresso" class="frame-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer">Espresso</button>
+                  <button type="button" onclick="setFrameFinish('gold')" data-frame="gold" class="frame-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer">Gold</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Artwork Details & Canvas Configurator (5 Cols) -->
+          <div class="lg:col-span-5 bg-paper rounded-3xl border border-espresso/10 shadow-card p-6 sm:p-8 space-y-6">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gold">Original Gallery Canvas</span>
+              <h2 id="art-detail-title" class="font-editorial text-3xl font-semibold text-espresso mt-1">Indigo &amp; Gold Sovereign</h2>
+              <p id="art-detail-artist" class="text-xs font-semibold text-espresso/60 mt-0.5">By Amaka Nwosu • Heavyweight Archival Linen</p>
+              <p id="art-detail-desc" class="text-sm text-espresso/75 mt-3 leading-relaxed"></p>
+            </div>
+
+            <!-- Painting Selector -->
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-[0.15em] text-espresso/55 mb-2.5">Select Artwork</label>
+              <div id="art-selector-grid" class="grid grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <!-- Canvas Size Scale Selector -->
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase tracking-[0.15em] text-espresso/55 mb-2.5">Canvas Dimensions</label>
+              <div id="art-size-options" class="space-y-2"></div>
+            </div>
+
+            <!-- Price & Add to Vault Bag -->
+            <div class="pt-5 border-t border-espresso/10 flex items-center justify-between gap-4">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-espresso/55 block">Selected Canvas</span>
+                <span id="art-detail-price" class="text-2xl font-extrabold text-espresso">₦420,000</span>
+              </div>
+              <button
+                type="button"
+                onclick="addActiveCanvasToVaultBag()"
+                class="px-6 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-paper text-[11px] font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer active:scale-95"
+              >
+                + Add Canvas to Vault Bag
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: THE VAULT (FULL FILTERABLE CATALOG)                         -->
+    <!-- =================================================================== -->
+    <section id="page-vault" class="page-view hidden">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 sm:py-14">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-8 border-b border-espresso/10">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta mb-2">
+              Complete Collection
+            </p>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-medium text-espresso">
+              The <span class="italic">Vault</span>
+            </h1>
+            <p class="mt-2 text-sm text-espresso/75 max-w-2xl">
+              Explore every dress, handcrafted beaded bag, necklace, wristband, and original painting—or jump directly back to the Runway or Art Spaces to see each piece styled.
+            </p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setVaultCategory('ALL')" data-vcat="ALL" class="vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer">Everything</button>
+            <button type="button" onclick="setVaultCategory('Dress')" data-vcat="Dress" class="vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer">Dresses</button>
+            <button type="button" onclick="setVaultCategory('Beaded Bag')" data-vcat="Beaded Bag" class="vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer">Beaded Bags</button>
+            <button type="button" onclick="setVaultCategory('Necklace')" data-vcat="Necklace" class="vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer">Necklaces</button>
+            <button type="button" onclick="setVaultCategory('Wristband')" data-vcat="Wristband" class="vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer">Wristbands</button>
+            <button type="button" onclick="setVaultCategory('Painting')" data-vcat="Painting" class="vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer">Paintings</button>
+          </div>
+        </div>
+
+        <div id="vault-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER WITH DISCREET LOCAL PHOTO LOADER                               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-espresso text-paper/80 py-10 border-t border-espresso mt-auto">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-editorial text-xl font-semibold tracking-[0.18em] uppercase text-paper">ZURI VAULT</span>
+        <p class="text-xs text-paper/55 mt-1">Classic &amp; exclusive Afrocentric fashion, handcrafted beadwork &amp; fine art.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <button
+          type="button"
+          onclick="openPhotoLoaderModal()"
+          class="px-3.5 py-2 rounded-full border border-paper/20 hover:border-gold hover:text-gold text-paper/75 transition-colors cursor-pointer"
+        >
+          Attach Local Photos
+        </button>
+        <span class="text-paper/45">Complimentary Express Delivery over ₦500,000</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DRAWER 1: 'THE EDIT' (RUNWAY LOOK BREAKDOWN)               -->
+  <!-- ===================================================================== -->
+  <div id="edit-backdrop" onclick="closeEditDrawer()" class="fixed inset-0 z-50 bg-espresso/50 backdrop-blur-xs hidden"></div>
+  <aside
+    id="edit-drawer"
+    aria-label="The Edit Look Breakdown"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper shadow-2xl border-l border-espresso/10 translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="p-6 border-b border-espresso/10 flex items-start justify-between gap-4 bg-canvas/70">
+      <div>
+        <p id="edit-drawer-sub" class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-terracotta">THE EDIT • LOOK 01</p>
+        <h3 id="edit-drawer-title" class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-1">Midnight Sequin &amp; Ankara Train</h3>
+      </div>
+      <button
+        type="button"
+        onclick="closeEditDrawer()"
+        aria-label="Close The Edit"
+        class="w-9 h-9 rounded-full border border-espresso/20 hover:bg-espresso hover:text-paper flex items-center justify-center text-sm transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div id="edit-drawer-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="p-6 border-t border-espresso/10 bg-canvas space-y-3">
+      <button
+        type="button"
+        onclick="raidCurrentLook(); closeEditDrawer();"
+        class="w-full py-4 px-5 rounded-full bg-espresso hover:bg-terracotta text-paper text-xs font-bold uppercase tracking-[0.15em] transition-colors flex items-center justify-between cursor-pointer"
+      >
+        <span>Add Full Look to Vault Bag</span>
+        <span id="edit-drawer-total">₦760,000</span>
+      </button>
+      <p class="text-[11px] text-center text-espresso/55">Handcrafted in limited editions by Zuri Vault artisans.</p>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER DRAWER 2: YOUR VAULT BAG                                   -->
+  <!-- ===================================================================== -->
+  <div id="bag-backdrop" onclick="toggleVaultBag(false)" class="fixed inset-0 z-50 bg-espresso/50 backdrop-blur-xs hidden"></div>
+  <aside
+    id="bag-drawer"
+    aria-label="Your Vault Bag"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-paper shadow-2xl border-l border-espresso/10 translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="p-6 border-b border-espresso/10 flex items-center justify-between bg-canvas/70">
+      <div>
+        <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso">Your Vault Bag</h3>
+        <p id="bag-item-count" class="text-xs text-espresso/60 mt-0.5">0 pieces curated</p>
+      </div>
+      <button
+        type="button"
+        onclick="toggleVaultBag(false)"
+        aria-label="Close Vault Bag"
+        class="w-9 h-9 rounded-full border border-espresso/20 hover:bg-espresso hover:text-paper flex items-center justify-center text-sm transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Complimentary Express Delivery Progress Bar (₦500,000) -->
+    <div class="px-6 py-3.5 bg-gold/10 border-b border-gold/20">
+      <p id="bag-shipping-msg" class="text-xs font-bold text-espresso mb-1.5">
+        Add ₦500,000 more for complimentary Vault express delivery
+      </p>
+      <div class="w-full h-1.5 rounded-full bg-espresso/10 overflow-hidden">
+        <div id="bag-shipping-bar" class="h-full bg-terracotta rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="bag-items-list" class="flex-1 overflow-y-auto p-6 space-y-3.5"></div>
+
+    <div class="p-6 border-t border-espresso/10 bg-canvas space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex items-center justify-between text-espresso/65 text-xs">
+          <span>Express Delivery</span>
+          <span id="bag-shipping-fee" class="font-bold">—</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-extrabold text-espresso pt-2 border-t border-espresso/10">
+          <span>Subtotal</span>
+          <span id="bag-subtotal">₦0</span>
+        </div>
+      </div>
+
+      <button
+        id="place-order-btn"
+        type="button"
+        onclick="placeVaultOrder()"
+        disabled
+        class="w-full py-4 rounded-full bg-terracotta hover:bg-espresso disabled:bg-espresso/25 disabled:cursor-not-allowed text-paper text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+      >
+        Place Vault Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- ORDER CONFIRMATION MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="order-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs">
+    <div class="bg-paper rounded-3xl max-w-md w-full p-7 sm:p-8 border border-espresso/10 shadow-2xl text-center">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+        ✓
+      </div>
+      <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-terracotta">Order Confirmed</span>
+      <h3 class="font-editorial text-3xl font-semibold text-espresso mt-1">Thank You for Visiting Zuri Vault</h3>
+      <p class="text-xs sm:text-sm text-espresso/70 mt-2 leading-relaxed">
+        Your curated pieces have been reserved. Our boutique concierge will reach out to confirm your delivery details.
+      </p>
+      <div id="order-summary-card" class="mt-5 p-4 rounded-2xl bg-canvas border border-espresso/10 text-left text-xs space-y-2"></div>
+      <button
+        type="button"
+        onclick="closeOrderModal()"
+        class="mt-6 w-full py-3.5 rounded-full bg-espresso hover:bg-terracotta text-paper text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+      >
+        Continue Exploring
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOCAL PHOTO LOADER MODAL (OPTIONAL ONE-CLICK IMAGE BINDING)           -->
+  <!-- ===================================================================== -->
+  <div id="photo-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs">
+    <div class="bg-paper rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-espresso/10 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-gold">Live Preview Helper</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-1">Attach Local Photos</h3>
+        </div>
+        <button type="button" onclick="closePhotoLoaderModal()" class="w-8 h-8 rounded-full border border-espresso/20 flex items-center justify-center text-xs hover:bg-espresso hover:text-paper cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-espresso/70 mt-2 leading-relaxed">
+        Select your local image files (e.g., <code class="bg-canvas px-1.5 py-0.5 rounded">images (5).jpeg</code>, <code class="bg-canvas px-1.5 py-0.5 rounded">download (1).avif</code>, <code class="bg-canvas px-1.5 py-0.5 rounded">images (2).jpeg</code>, <code class="bg-canvas px-1.5 py-0.5 rounded">images (4).jpeg</code>) and they will bind automatically to their matching looks, bags, and paintings in this preview.
+      </p>
+      <label class="mt-5 flex flex-col items-center justify-center border-2 border-dashed border-espresso/20 hover:border-terracotta rounded-2xl p-6 bg-canvas cursor-pointer transition-colors">
+        <span class="text-xs font-bold uppercase tracking-[0.14em] text-espresso">Choose Image Files</span>
+        <span class="text-[11px] text-espresso/55 mt-1">Select one or all 8 photos at once</span>
+        <input type="file" multiple accept="image/*" onchange="handleLocalPhotos(event)" class="hidden" />
+      </label>
+      <div id="photo-bind-status" class="mt-4 text-xs text-emerald-700 font-semibold hidden"></div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Toast Notification -->
+  <div
+    id="toast-bar"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-espresso text-paper px-5 py-3 rounded-full text-xs font-bold tracking-wide shadow-2xl border border-gold/30 opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE ENGINE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Format Nigerian Naira cleanly (e.g., ₦485,000)
+     */
+    function formatNaira(amount) {
+      return `₦${Number(amount).toLocaleString('en-NG')}`;
+    }
+
+    /**
+     * Runtime image override map (populated when user attaches local files)
+     */
+    const localPhotoOverrides = {};
+
+    function resolveImgSrc(filename) {
+      if (!filename) return '';
+      return localPhotoOverrides[filename] || filename;
+    }
+
+    /**
+     * Graceful editorial SVG fallback when a relative image cannot resolve in the sandbox
+     */
+    function buildFallbackDataUri(label, accentHex = '#C44D29', bgHex = '#F3ECE1') {
+      const safeLabel = (label || 'ZURI VAULT').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+          <rect width="400" height="520" fill="${bgHex}" />
+          <circle cx="200" cy="215" r="108" fill="${accentHex}" fill-opacity="0.16" />
+          <circle cx="200" cy="215" r="64" fill="${accentHex}" fill-opacity="0.88" />
+          <path d="M 110 385 Q 200 340 290 385" fill="none" stroke="#161310" stroke-opacity="0.22" stroke-width="2" />
+          <text x="200" y="430" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#161310" letter-spacing="2">ZURI VAULT</text>
+          <text x="200" y="458" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#161310" fill-opacity="0.65">${safeLabel}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function handleImgError(imgEl, label, accentHex) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      imgEl.src = buildFallbackDataUri(label, accentHex);
+    }
+
+    /**
+     * 4 Curated Runway Looks (incorporating the user's exact uploaded photography)
+     */
+    const RUNWAY_LOOKS = [
+      {
+        id: 'look-01',
+        num: '01',
+        occasion: 'Owambe',
+        title: 'Midnight Sequin & Ankara Train',
+        story:
+          'Full-length one-shoulder black sequin column gown crowned with a vibrant yellow, red, and obsidian Ankara ruffled cape train, paired with a royal cobalt marbled beaded bag and multi-strand choker.',
+        image: 'images (5).jpeg',
+        accent: '#C58B2B',
+        items: [
+          {
+            id: 'dress-01',
+            cat: 'Dress',
+            name: 'Midnight Sequin & Ankara Train Gown',
+            note: 'One-shoulder black sequin column with Ankara cape train',
+            price: 485000,
+            pin: { x: 48, y: 55 },
+            image: 'images (5).jpeg',
+            swatch: '#161310',
+          },
+          {
+            id: 'bag-cobalt',
+            cat: 'Beaded Bag',
+            name: 'Royal Cobalt Marbled Beaded Bag',
+            note: 'Sculptural half-moon Czech glass beads with circular handle',
+            price: 145000,
+            pin: { x: 30, y: 60 },
+            image: 'images (2).jpeg',
+            swatch: '#1D3E8A',
+          },
+          {
+            id: 'neck-01',
+            cat: 'Necklace',
+            name: 'Multi-Strand Ivory & Gold Choker',
+            note: 'Regal layered collar necklace with brass clasp',
+            price: 85000,
+            pin: { x: 47, y: 24 },
+            image: 'images (5).jpeg',
+            swatch: '#C58B2B',
+          },
+          {
+            id: 'wrist-cobalt',
+            cat: 'Wristband',
+            name: 'Cobalt Marbled Beaded Wristband',
+            note: 'Matching hand-strung marbled cobalt bead bracelet',
+            price: 45000,
+            pin: { x: 64, y: 40 },
+            image: 'images (2).jpeg',
+            swatch: '#1D3E8A',
+          },
+        ],
+      },
+      {
+        id: 'look-02',
+        num: '02',
+        occasion: 'Evening',
+        title: 'Ebony & Gold Filigree',
+        story:
+          'Sleek black evening column gown traced with swirling gold sequin filigree embroidery, styled with our sculptural onyx-and-silver marbled beaded bag and matching beaded wristband.',
+        image: 'download (1).avif',
+        accent: '#C58B2B',
+        items: [
+          {
+            id: 'dress-02',
+            cat: 'Dress',
+            name: 'Ebony & Gold Filigree Column Gown',
+            note: 'Hand-beaded gold filigree embroidery on black crepe',
+            price: 395000,
+            pin: { x: 50, y: 58 },
+            image: 'download (1).avif',
+            swatch: '#C58B2B',
+          },
+          {
+            id: 'bag-onyx',
+            cat: 'Beaded Bag',
+            name: 'Onyx & Silver Marbled Beaded Bag',
+            note: 'Sculptural half-moon obsidian & silver glass beadwork',
+            price: 145000,
+            pin: { x: 31, y: 46 },
+            image: 'images (2).jpeg',
+            swatch: '#27272A',
+          },
+          {
+            id: 'wrist-gold',
+            cat: 'Wristband',
+            name: 'Sculpted Gold Filigree Bangle',
+            note: 'Polished 18k gold-plated cuff bangle',
+            price: 55000,
+            pin: { x: 39, y: 26 },
+            image: 'download (1).avif',
+            swatch: '#C58B2B',
+          },
+          {
+            id: 'wrist-onyx',
+            cat: 'Wristband',
+            name: 'Onyx Marbled Beaded Wristband',
+            note: 'Hand-loomed obsidian & pearl-grey bead bracelet',
+            price: 45000,
+            pin: { x: 65, y: 36 },
+            image: 'images (2).jpeg',
+            swatch: '#27272A',
+          },
+        ],
+      },
+      {
+        id: 'look-03',
+        num: '03',
+        occasion: 'Dinner',
+        title: 'Ivory Satin Afro-Baroque',
+        story:
+          'Flowing ivory satin one-shoulder draped maxi gown framed with bold black geometric embroidery, elevated by the Blush Shell & Bamboo Beaded Bag and a crystal bead cuff.',
+        image: 'download.avif',
+        accent: '#C44D29',
+        items: [
+          {
+            id: 'dress-03',
+            cat: 'Dress',
+            name: 'Ivory Satin Afro-Baroque Maxi Gown',
+            note: 'One-shoulder liquid satin with geometric black embroidery',
+            price: 360000,
+            pin: { x: 50, y: 54 },
+            image: 'download.avif',
+            swatch: '#E8E2D5',
+          },
+          {
+            id: 'bag-blush',
+            cat: 'Beaded Bag',
+            name: 'Blush Shell & Bamboo Beaded Bag',
+            note: 'Iridescent pink capiz shell discs & natural bamboo ring handles',
+            price: 125000,
+            pin: { x: 32, y: 44 },
+            image: 'images (1).jpeg',
+            swatch: '#EC4899',
+          },
+          {
+            id: 'wrist-crystal',
+            cat: 'Wristband',
+            name: 'Beaded Crystal & Gold Cuff',
+            note: 'Luminous evening cuff with gold accents',
+            price: 48000,
+            pin: { x: 68, y: 12 },
+            image: 'download.avif',
+            swatch: '#D4AF37',
+          },
+          {
+            id: 'neck-03',
+            cat: 'Necklace',
+            name: 'Gold Sphere Heritage Necklace',
+            note: 'Warm brushed-gold statement bead strand',
+            price: 90000,
+            pin: { x: 46, y: 14 },
+            image: 'images.jpeg',
+            swatch: '#C58B2B',
+          },
+        ],
+      },
+      {
+        id: 'look-04',
+        num: '04',
+        occasion: 'Celebration',
+        title: 'Royal Woven Boubou & Crystal Beads',
+        story:
+          'Radiant sky-blue and gold hand-woven heritage boubou styled with a crimson gele, gold bead necklace, a dazzling multicolor crystal beaded bag, and a lilac lattice beaded tote.',
+        image: 'images.jpeg',
+        accent: '#C44D29',
+        items: [
+          {
+            id: 'dress-04',
+            cat: 'Dress',
+            name: 'Sky-Blue & Gold Hand-Woven Boubou',
+            note: 'Artisanal strip-woven heritage drape with gold motifs',
+            price: 420000,
+            pin: { x: 56, y: 66 },
+            image: 'images.jpeg',
+            swatch: '#3B82F6',
+          },
+          {
+            id: 'bag-crystal',
+            cat: 'Beaded Bag',
+            name: 'Multicolor Crystal Beaded Bag',
+            note: 'Vibrant hand-woven ruby, amber & amethyst crystal beads',
+            price: 165000,
+            pin: { x: 34, y: 56 },
+            image: 'images.jpeg',
+            swatch: '#C44D29',
+          },
+          {
+            id: 'bag-lilac',
+            cat: 'Beaded Bag',
+            name: 'Lilac Lattice Beaded Tote',
+            note: 'Structured translucent lilac glass-bead handbag',
+            price: 135000,
+            pin: { x: 22, y: 80 },
+            image: 'images.jpeg',
+            swatch: '#A855F7',
+          },
+          {
+            id: 'neck-04',
+            cat: 'Necklace',
+            name: 'Gold Bead Heritage Necklace',
+            note: 'Classic sculpted gold-tone bead collar',
+            price: 90000,
+            pin: { x: 52, y: 36 },
+            image: 'images.jpeg',
+            swatch: '#C58B2B',
+          },
+        ],
+      },
+    ];
+
+    /**
+     * Featured Beadwork & Bags Showroom Collection
+     */
+    const BEADWORK_COLLECTION = [
+      {
+        id: 'bag-blush',
+        cat: 'Beaded Bag',
+        name: 'Blush Shell & Bamboo Beaded Bag',
+        craft: 'Iridescent pink capiz shell discs, hand-strung hot-pink glass beads & natural bamboo ring handles.',
+        price: 125000,
+        image: 'images (1).jpeg',
+        swatch: '#EC4899',
+      },
+      {
+        id: 'bag-cobalt',
+        cat: 'Beaded Bag',
+        name: 'Royal Cobalt Marbled Beaded Bag',
+        craft: 'Sculptural half-moon silhouette woven from marbled cobalt glass beads with a circular beaded handle.',
+        price: 145000,
+        image: 'images (2).jpeg',
+        swatch: '#1D3E8A',
+      },
+      {
+        id: 'bag-onyx',
+        cat: 'Beaded Bag',
+        name: 'Onyx & Silver Marbled Beaded Bag',
+        craft: 'Evening-ready obsidian and pearl-grey marbled beadwork finished with a braided ring handle.',
+        price: 145000,
+        image: 'images (2).jpeg',
+        swatch: '#27272A',
+      },
+      {
+        id: 'bag-crystal',
+        cat: 'Beaded Bag',
+        name: 'Multicolor Crystal Beaded Bag',
+        craft: 'Light-catching ruby, tangerine, and violet crystal beads woven by hand for celebration evenings.',
+        price: 165000,
+        image: 'images.jpeg',
+        swatch: '#C44D29',
+      },
+      {
+        id: 'wrist-cobalt',
+        cat: 'Wristband',
+        name: 'Cobalt Marbled Beaded Wristband',
+        craft: 'Elasticated double-row marbled cobalt bead bracelet designed to pair seamlessly with the Cobalt Bag.',
+        price: 45000,
+        image: 'images (2).jpeg',
+        swatch: '#1D3E8A',
+      },
+      {
+        id: 'wrist-onyx',
+        cat: 'Wristband',
+        name: 'Onyx Marbled Beaded Wristband',
+        craft: 'Hand-strung obsidian and silver marbled beads for understated evening polish.',
+        price: 45000,
+        image: 'images (2).jpeg',
+        swatch: '#27272A',
+      },
+    ];
+
+    /**
+     * 3 Curated Wall Art Paintings for Art Spaces
+     */
+    const PAINTINGS = [
+      {
+        id: 'art-sovereign',
+        title: 'Indigo & Gold Sovereign',
+        artist: 'Amaka Nwosu',
+        desc: 'Bold Afrocentric portrait in electric blue, burnt amber, and gold tribal geometry—commanding presence above any modern sofa or console.',
+        image: 'images (4).jpeg',
+        isSvgOnly: false,
+        sizes: [
+          { label: 'Medium • 24" × 36"', scale: 0.84, price: 280000 },
+          { label: 'Statement • 36" × 48"', scale: 1.0, price: 420000 },
+          { label: 'Grand Gallery • 48" × 60"', scale: 1.18, price: 620000 },
+        ],
+      },
+      {
+        id: 'art-garden',
+        title: 'Sunday Garden Reverie',
+        artist: 'Tobi Adeyemi',
+        desc: 'Warm editorial botanical canvas depicting quiet sunlit leisure amidst lush greenery, coral-peach skies, and expressive brushwork.',
+        image: 'images (3).jpeg',
+        isSvgOnly: false,
+        sizes: [
+          { label: 'Medium • 24" × 36"', scale: 0.84, price: 195000 },
+          { label: 'Statement • 36" × 48"', scale: 1.0, price: 310000 },
+          { label: 'Grand Gallery • 48" × 60"', scale: 1.18, price: 450000 },
+        ],
+      },
+      {
+        id: 'art-terracotta',
+        title: 'Terracotta Rhythm',
+        artist: 'Kofi Mensah',
+        desc: 'Museum-grade geometric Afrocentric abstraction balancing warm clay arcs, burnished ochre, and deep indigo lines.',
+        image: '',
+        isSvgOnly: true,
+        sizes: [
+          { label: 'Medium • 24" × 36"', scale: 0.84, price: 240000 },
+          { label: 'Statement • 36" × 48"', scale: 1.0, price: 380000 },
+          { label: 'Grand Gallery • 48" × 60"', scale: 1.18, price: 540000 },
+        ],
+      },
+    ];
+
+    /**
+     * Central Application State
+     */
+    const state = {
+      activePage: 'runway', // 'runway' | 'beadwork' | 'art' | 'vault'
+      runwayFilter: 'ALL',
+      runwayIndex: 0,
+      activePinId: 'bag-cobalt',
+      pairing: {
+        dressId: 'dress-01',
+        bagId: 'bag-cobalt',
+        jewelId: 'wrist-cobalt',
+      },
+      artRoom: 'living', // 'living' | 'dining' | 'lounge'
+      wallColor: '#8E9296',
+      frameFinish: 'white', // 'white' | 'espresso' | 'gold'
+      artId: 'art-sovereign',
+      artSizeIdx: 1,
+      vaultCat: 'ALL',
+      vaultBag: [],
+    };
+
+    /**
+     * Multi-Page Router (Switches distinct full-page views + scrolls to top)
+     */
+    function navigateTo(pageKey) {
+      state.activePage = pageKey;
+
+      ['runway', 'beadwork', 'art', 'vault'].forEach((p) => {
+        const el = document.getElementById(`page-${p}`);
+        if (p === pageKey) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // Desktop nav active underline
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === pageKey;
+        btn.classList.toggle('border-terracotta', active);
+        btn.classList.toggle('text-terracotta', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-espresso/75', !active);
+      });
+
+      // Mobile nav active pill
+      document.querySelectorAll('.mnav-link').forEach((btn) => {
+        const active = btn.getAttribute('data-mnav') === pageKey;
+        if (active) {
+          btn.className = 'mnav-link shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] transition-all cursor-pointer bg-espresso text-paper';
+        } else {
+          btn.className = 'mnav-link shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] transition-all cursor-pointer bg-canvas text-espresso/70';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+     * PAGE 1: RUNWAY LOGIC
+     * ===================================================================== */
+    function getFilteredLooks() {
+      if (state.runwayFilter === 'ALL') return RUNWAY_LOOKS;
+      return RUNWAY_LOOKS.filter((l) => l.occasion === state.runwayFilter);
+    }
+
+    function setRunwayFilter(occasion) {
+      state.runwayFilter = occasion;
+      state.runwayIndex = 0;
+      const list = getFilteredLooks();
+      state.activePinId = list[0].items[1]?.id || list[0].items[0].id;
+      renderRunway();
+    }
+
+    function stepRunway(delta) {
+      const list = getFilteredLooks();
+      state.runwayIndex = (state.runwayIndex + delta + list.length) % list.length;
+      state.activePinId = list[state.runwayIndex].items[1]?.id || list[state.runwayIndex].items[0].id;
+      renderRunway();
+    }
+
+    function selectRunwayLook(idx) {
+      const list = getFilteredLooks();
+      state.runwayIndex = idx;
+      state.activePinId = list[idx].items[1]?.id || list[idx].items[0].id;
+      renderRunway();
+    }
+
+    function selectRunwayPin(itemId) {
+      state.activePinId = itemId;
+      renderRunway();
+    }
+
+    function renderRunway() {
+      // Filter pills
+      document.querySelectorAll('.rfilter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-rfilter') === state.runwayFilter;
+        btn.className = active
+          ? 'rfilter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition-all cursor-pointer bg-espresso text-paper'
+          : 'rfilter-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] transition-all cursor-pointer text-espresso/65 hover:text-espresso hover:bg-espresso/5';
+      });
+
+      const list = getFilteredLooks();
+      const activeLook = list[state.runwayIndex] || list[0];
+      const lookTotal = activeLook.items.reduce((sum, item) => sum + item.price, 0);
+
+      document.getElementById('runway-look-num').textContent = activeLook.num;
+      document.getElementById('runway-look-count').textContent = `/ ${String(list.length).padStart(2, '0')}`;
+      document.getElementById('runway-look-occasion').textContent = activeLook.occasion;
+      document.getElementById('runway-look-title').textContent = activeLook.title;
+      document.getElementById('runway-look-story').textContent = activeLook.story;
+      document.getElementById('runway-look-total').textContent = formatNaira(lookTotal);
+
+      // Perspective Runway Lineup
+      const stage = document.getElementById('runway-stage');
+      let stageHTML = '';
+
+      for (let offset = list.length - 1; offset >= 0; offset--) {
+        const idx = (state.runwayIndex + offset) % list.length;
+        const look = list[idx];
+        const isFront = offset === 0;
+
+        const translateX = offset * 145;
+        const translateY = offset * -16;
+        const scale = Math.max(0.54, 1 - offset * 0.14);
+        const blur = isFront ? 0 : Math.min(3, offset * 0.9);
+        const opacity = isFront ? 1 : Math.max(0.4, 0.9 - offset * 0.16);
+        const zIndex = 20 - offset;
+
+        const pinsHTML = isFront
+          ? look.items
+              .map((item) => {
+                const isSelected = item.id === state.activePinId;
+                return `
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); selectRunwayPin('${item.id}')"
+                    style="left:${item.pin.x}%; top:${item.pin.y}%;"
+                    aria-label="Inspect ${item.cat}: ${item.name}"
+                    class="-translate-x-1/2 -translate-y-1/2 absolute z-30 group cursor-pointer focus:outline-none"
+                  >
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition-transform ${
+                      isSelected
+                        ? 'bg-terracotta text-white scale-115 hotspot-ring ring-4 ring-white'
+                        : 'bg-paper/95 text-espresso border border-espresso/25 shadow-md group-hover:scale-110'
+                    }">+</span>
+                    <span class="hidden sm:block mt-1 px-2 py-0.5 rounded bg-espresso text-paper text-[10px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                      ${item.cat}
+                    </span>
+                  </button>
+                `;
+              })
+              .join('')
+          : '';
+
+        stageHTML += `
+          <div
+            onclick="${isFront ? 'openEditDrawer()' : `selectRunwayLook(${idx})`}"
+            style="
+              transform: translate3d(${translateX}px, ${translateY}px, 0) scale(${scale});
+              transform-origin: bottom left;
+              filter: blur(${blur}px);
+              opacity: ${opacity};
+              z-index: ${zIndex};
+            "
+            class="runway-slot absolute bottom-4 left-4 sm:left-8 h-[84%] sm:h-[90%] w-[260px] sm:w-[320px] cursor-pointer"
+          >
+            <div class="relative w-full h-full rounded-3xl overflow-hidden border border-espresso/15 shadow-2xl bg-paper ${isFront ? 'active-model-float' : ''}">
+              <img
+                src="${resolveImgSrc(look.image)}"
+                alt="${look.title}"
+                onerror="handleImgError(this, '${look.title.replace(/'/g, '')}', '${look.accent}')"
+                class="w-full h-full object-cover object-top"
+              />
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-espresso/55 to-transparent"></div>
+              <span class="absolute bottom-3 left-3.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-paper/95">
+                Look ${look.num} • ${look.occasion}
+              </span>
+              ${pinsHTML}
+            </div>
+          </div>
+        `;
+      }
+      stage.innerHTML = stageHTML;
+
+      // Floating Active Pin Inspector Pill
+      const activeItem = activeLook.items.find((i) => i.id === state.activePinId) || activeLook.items[0];
+      document.getElementById('pin-pill-cat').textContent = activeItem.cat;
+      document.getElementById('pin-pill-name').textContent = activeItem.name;
+      document.getElementById('pin-pill-price').textContent = formatNaira(activeItem.price);
+      document.getElementById('pin-pill-add').onclick = () => {
+        addToVaultBag({
+          uid: activeItem.id,
+          name: activeItem.name,
+          cat: activeItem.cat,
+          meta: `Look ${activeLook.num} • ${activeLook.occasion}`,
+          price: activeItem.price,
+          image: activeItem.image,
+          swatch: activeItem.swatch,
+        });
+      };
+    }
+
+    function raidCurrentLook() {
+      const look = getFilteredLooks()[state.runwayIndex] || RUNWAY_LOOKS[0];
+      look.items.forEach((item) => {
+        addToVaultBag(
+          {
+            uid: item.id,
+            name: item.name,
+            cat: item.cat,
+            meta: `Look ${look.num} • ${look.title}`,
+            price: item.price,
+            image: item.image,
+            swatch: item.swatch,
+          },
+          true
+        );
+      });
+      showToast(`Raided Look ${look.num}! All ${look.items.length} pieces added to Your Vault Bag.`);
+    }
+
+    /* =====================================================================
+     * 'THE EDIT' SLIDE-OVER DRAWER
+     * ===================================================================== */
+    function openEditDrawer() {
+      renderEditDrawer();
+      document.getElementById('edit-backdrop').classList.remove('hidden');
+      requestAnimationFrame(() => {
+        document.getElementById('edit-drawer').classList.remove('translate-x-full');
+      });
+    }
+
+    function closeEditDrawer() {
+      document.getElementById('edit-drawer').classList.add('translate-x-full');
+      setTimeout(() => document.getElementById('edit-backdrop').classList.add('hidden'), 280);
+    }
+
+    function renderEditDrawer() {
+      const look = getFilteredLooks()[state.runwayIndex] || RUNWAY_LOOKS[0];
+      const total = look.items.reduce((sum, i) => sum + i.price, 0);
+
+      document.getElementById('edit-drawer-sub').textContent = `THE EDIT • LOOK ${look.num} • ${look.occasion.toUpperCase()}`;
+      document.getElementById('edit-drawer-title').textContent = look.title;
+      document.getElementById('edit-drawer-total').textContent = formatNaira(total);
+
+      document.getElementById('edit-drawer-items').innerHTML = look.items
+        .map((item) => {
+          const inBag = state.vaultBag.find((b) => b.uid === item.id);
+          return `
+            <div class="flex items-center justify-between gap-4 pb-4 border-b border-espresso/10">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-14 h-16 rounded-xl overflow-hidden border border-espresso/10 shrink-0 bg-canvas">
+                  <img
+                    src="${resolveImgSrc(item.image)}"
+                    alt="${item.name}"
+                    onerror="handleImgError(this, '${item.cat}', '${item.swatch}')"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">${item.cat}</span>
+                  <h4 class="text-sm font-bold text-espresso truncate">${item.name}</h4>
+                  <p class="text-xs text-espresso/60 truncate">${item.note}</p>
+                  <p class="text-xs font-extrabold text-espresso mt-1">${formatNaira(item.price)}</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="addEditItem('${look.id}', '${item.id}')"
+                class="shrink-0 px-3.5 py-2 rounded-full border text-[11px] font-bold transition-colors cursor-pointer ${
+                  inBag
+                    ? 'bg-espresso text-gold border-espresso'
+                    : 'border-espresso/25 hover:bg-espresso hover:text-paper text-espresso'
+                }"
+              >
+                ${inBag ? '✓ In Vault Bag' : '+ Add'}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function addEditItem(lookId, itemId) {
+      const look = RUNWAY_LOOKS.find((l) => l.id === lookId);
+      const item = look?.items.find((i) => i.id === itemId);
+      if (!item) return;
+      addToVaultBag({
+        uid: item.id,
+        name: item.name,
+        cat: item.cat,
+        meta: `Look ${look.num} • ${look.title}`,
+        price: item.price,
+        image: item.image,
+        swatch: item.swatch,
+      });
+      renderEditDrawer();
+    }
+
+    /* =====================================================================
+     * PAGE 2: BEADWORK & BAGS + MIX & MATCH STUDIO
+     * ===================================================================== */
+    function getAllUniquePiecesByCat(categories) {
+      const map = new Map();
+      RUNWAY_LOOKS.forEach((look) => {
+        look.items.forEach((item) => {
+          if (categories.includes(item.cat) && !map.has(item.id)) {
+            map.set(item.id, item);
+          }
+        });
+      });
+      BEADWORK_COLLECTION.forEach((item) => {
+        if (categories.includes(item.cat) && !map.has(item.id)) {
+          map.set(item.id, item);
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function renderBeadworkPage() {
+      // 1. Editorial Accessories Grid
+      document.getElementById('beadwork-gallery-grid').innerHTML = BEADWORK_COLLECTION.map(
+        (item) => `
+          <article class="bg-paper rounded-3xl border border-espresso/10 overflow-hidden shadow-card flex flex-col justify-between group">
+            <div>
+              <div class="aspect-[4/4] overflow-hidden bg-canvas relative">
+                <img
+                  src="${resolveImgSrc(item.image)}"
+                  alt="${item.name}"
+                  onerror="handleImgError(this, '${item.name.replace(/'/g, '')}', '${item.swatch}')"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-paper/90 backdrop-blur text-[10px] font-extrabold uppercase tracking-[0.16em] text-espresso">
+                  ${item.cat}
+                </span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-editorial text-2xl font-semibold text-espresso">${item.name}</h3>
+                <p class="text-xs text-espresso/70 mt-2 leading-relaxed">${item.craft}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-espresso/10 flex items-center justify-between">
+              <span class="text-base font-extrabold text-espresso">${formatNaira(item.price)}</span>
+              <button
+                type="button"
+                onclick="addBeadworkCard('${item.id}')"
+                class="px-4 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-paper text-[11px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+              >
+                + Add to Vault Bag
+              </button>
+            </div>
+          </article>
+        `
+      ).join('');
+
+      // 2. Populate Pairing Studio Dropdowns
+      const dresses = getAllUniquePiecesByCat(['Dress']);
+      const bags = getAllUniquePiecesByCat(['Beaded Bag']);
+      const jewels = getAllUniquePiecesByCat(['Wristband', 'Necklace']);
+
+      document.getElementById('pair-dress-select').innerHTML = dresses
+        .map((d) => `<option value="${d.id}" ${d.id === state.pairing.dressId ? 'selected' : ''}>${d.name} (${formatNaira(d.price)})</option>`)
+        .join('');
+
+      document.getElementById('pair-bag-select').innerHTML = bags
+        .map((b) => `<option value="${b.id}" ${b.id === state.pairing.bagId ? 'selected' : ''}>${b.name} (${formatNaira(b.price)})</option>`)
+        .join('');
+
+      document.getElementById('pair-jewel-select').innerHTML = jewels
+        .map((j) => `<option value="${j.id}" ${j.id === state.pairing.jewelId ? 'selected' : ''}>${j.name} (${formatNaira(j.price)})</option>`)
+        .join('');
+
+      renderPairingPreview();
+    }
+
+    function updatePairing(slot, id) {
+      if (slot === 'dress') state.pairing.dressId = id;
+      if (slot === 'bag') state.pairing.bagId = id;
+      if (slot === 'jewel') state.pairing.jewelId = id;
+      renderPairingPreview();
+    }
+
+    function renderPairingPreview() {
+      const dresses = getAllUniquePiecesByCat(['Dress']);
+      const bags = getAllUniquePiecesByCat(['Beaded Bag']);
+      const jewels = getAllUniquePiecesByCat(['Wristband', 'Necklace']);
+
+      const dress = dresses.find((d) => d.id === state.pairing.dressId) || dresses[0];
+      const bag = bags.find((b) => b.id === state.pairing.bagId) || bags[0];
+      const jewel = jewels.find((j) => j.id === state.pairing.jewelId) || jewels[0];
+
+      document.getElementById('pair-dress-price').textContent = formatNaira(dress.price);
+      document.getElementById('pair-bag-price').textContent = formatNaira(bag.price);
+      document.getElementById('pair-jewel-price').textContent = formatNaira(jewel.price);
+      document.getElementById('pairing-total-price').textContent = formatNaira(dress.price + bag.price + jewel.price);
+
+      document.getElementById('pair-dress-preview').innerHTML = `
+        <img src="${resolveImgSrc(dress.image)}" alt="${dress.name}" onerror="handleImgError(this, '${dress.name.replace(/'/g, '')}', '${dress.swatch}')" class="w-full h-full object-cover object-top" />
+      `;
+      document.getElementById('pair-bag-preview').innerHTML = `
+        <img src="${resolveImgSrc(bag.image)}" alt="${bag.name}" onerror="handleImgError(this, '${bag.name.replace(/'/g, '')}', '${bag.swatch}')" class="w-full h-full object-cover" />
+      `;
+      document.getElementById('pair-jewel-preview').innerHTML = `
+        <img src="${resolveImgSrc(jewel.image)}" alt="${jewel.name}" onerror="handleImgError(this, '${jewel.name.replace(/'/g, '')}', '${jewel.swatch}')" class="w-full h-full object-cover" />
+      `;
+    }
+
+    function addBeadworkCard(id) {
+      const item = BEADWORK_COLLECTION.find((i) => i.id === id);
+      if (!item) return;
+      addToVaultBag({
+        uid: item.id,
+        name: item.name,
+        cat: item.cat,
+        meta: 'Beadwork & Bags Studio',
+        price: item.price,
+        image: item.image,
+        swatch: item.swatch,
+      });
+    }
+
+    function addCustomPairingToBag() {
+      const all = getAllUniquePiecesByCat(['Dress', 'Beaded Bag', 'Wristband', 'Necklace']);
+      [state.pairing.dressId, state.pairing.bagId, state.pairing.jewelId].forEach((id) => {
+        const item = all.find((x) => x.id === id);
+        if (item) {
+          addToVaultBag(
+            {
+              uid: item.id,
+              name: item.name,
+              cat: item.cat,
+              meta: 'Custom Styled Pairing',
+              price: item.price,
+              image: item.image,
+              swatch: item.swatch,
+            },
+            true
+          );
+        }
+      });
+      showToast('Custom 3-piece pairing added to Your Vault Bag!');
+    }
+
+    /* =====================================================================
+     * PAGE 3: ART SPACES ROOM VISUALIZER
+     * ===================================================================== */
+    function setArtRoom(room) {
+      state.artRoom = room;
+      renderArtSpaces();
+    }
+
+    function setWallColor(hex) {
+      state.wallColor = hex;
+      renderArtSpaces();
+    }
+
+    function setFrameFinish(finish) {
+      state.frameFinish = finish;
+      renderArtSpaces();
+    }
+
+    function selectArtPiece(id) {
+      state.artId = id;
+      renderArtSpaces();
+    }
+
+    function selectArtSize(idx) {
+      state.artSizeIdx = idx;
+      renderArtSpaces();
+    }
+
+    function buildTerracottaCanvasSVG() {
+      return `
+        <svg viewBox="0 0 300 400" class="w-full h-full">
+          <rect width="300" height="400" fill="#FAF7F2" />
+          <path d="M 30 370 A 120 120 0 0 1 270 370" fill="none" stroke="#C44D29" stroke-width="26" />
+          <path d="M 68 370 A 82 82 0 0 1 232 370" fill="none" stroke="#C58B2B" stroke-width="22" />
+          <path d="M 106 370 A 44 44 0 0 1 194 370" fill="none" stroke="#1D3E8A" stroke-width="20" />
+          <circle cx="215" cy="98" r="38" fill="#161310" />
+          <rect x="42" y="68" width="74" height="74" rx="14" fill="#C58B2B" />
+        </svg>
+      `;
+    }
+
+    function renderArtMedia(art) {
+      if (art.isSvgOnly) {
+        return buildTerracottaCanvasSVG();
+      }
+      return `
+        <img
+          src="${resolveImgSrc(art.image)}"
+          alt="${art.title}"
+          onerror="handleImgError(this, '${art.title.replace(/'/g, '')}', '#C58B2B')"
+          class="w-full h-full object-cover"
+        />
+      `;
+    }
+
+    function renderArtSpaces() {
+      // Room buttons
+      document.querySelectorAll('.artroom-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-artroom') === state.artRoom;
+        btn.className = active
+          ? 'artroom-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer bg-espresso text-paper'
+          : 'artroom-btn px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer text-espresso/65 hover:text-espresso';
+      });
+
+      // Frame buttons
+      document.querySelectorAll('.frame-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-frame') === state.frameFinish;
+        btn.className = active
+          ? 'frame-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer bg-espresso text-paper border-espresso'
+          : 'frame-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer bg-canvas text-espresso/75 border-espresso/15';
+      });
+
+      const art = PAINTINGS.find((p) => p.id === state.artId) || PAINTINGS[0];
+      const sizeObj = art.sizes[state.artSizeIdx] || art.sizes[1];
+
+      document.getElementById('art-detail-title').textContent = art.title;
+      document.getElementById('art-detail-artist').textContent = `By ${art.artist} • Heavyweight Archival Linen`;
+      document.getElementById('art-detail-desc').textContent = art.desc;
+      document.getElementById('art-detail-price').textContent = formatNaira(sizeObj.price);
+
+      // Frame color styling
+      const frameColor =
+        state.frameFinish === 'white'
+          ? '#FFFFFF'
+          : state.frameFinish === 'gold'
+          ? '#C58B2B'
+          : '#1E1915';
+
+      // Room Furniture Silhouette
+      let furniture = '';
+      if (state.artRoom === 'living') {
+        furniture = `
+          <div class="absolute bottom-0 inset-x-0 h-20 bg-[#C2B3A1] border-t border-black/10"></div>
+          <div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-[66%] h-24 bg-[#F5F1EB] rounded-t-3xl shadow-xl border border-black/10 flex items-start justify-between px-5 pt-3">
+            <div class="w-12 h-11 rounded-lg bg-[#2B4C7E]/85 -rotate-6 shadow-sm"></div>
+            <div class="w-12 h-11 rounded-lg bg-[#D6CFC5] rotate-6 shadow-sm"></div>
+          </div>
+          <div class="hidden sm:block absolute bottom-10 right-8 w-1.5 h-56 bg-espresso/85"></div>
+          <div class="hidden sm:block absolute bottom-64 right-2 w-14 h-9 bg-espresso rounded-t-full"></div>
+        `;
+      } else if (state.artRoom === 'dining') {
+        furniture = `
+          <div class="absolute bottom-0 inset-x-0 h-20 bg-[#9C6F47] border-t border-black/10"></div>
+          <div class="absolute bottom-14 left-1/2 -translate-x-1/2 w-[68%] h-4 bg-[#4A2F1D] rounded-full shadow-lg"></div>
+          <div class="absolute bottom-0 left-[30%] w-2.5 h-14 bg-[#4A2F1D]"></div>
+          <div class="absolute bottom-0 right-[30%] w-2.5 h-14 bg-[#4A2F1D]"></div>
+        `;
+      } else {
+        furniture = `
+          <div class="absolute bottom-0 inset-x-0 h-20 bg-[#A87D55] border-t border-black/10"></div>
+          <div class="absolute bottom-10 left-1/2 -translate-x-1/2 w-[52%] h-24 bg-[#C44D29] rounded-t-3xl shadow-xl"></div>
+        `;
+      }
+
+      const stage = document.getElementById('art-room-stage');
+      stage.style.backgroundColor = state.wallColor;
+      stage.innerHTML = `
+        <!-- Soft Gallery Track Lighting -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-black/15"></div>
+
+        <!-- Framed Painting Scaling Live -->
+        <div
+          style="transform: translate(-50%, -56%) scale(${sizeObj.scale}); background-color: ${frameColor};"
+          class="absolute top-1/2 left-1/2 w-44 sm:w-56 aspect-[4/3] p-2 sm:p-2.5 rounded-[3px] gallery-canvas-shadow transition-all duration-300 z-10"
+        >
+          <div class="w-full h-full overflow-hidden bg-paper">
+            ${renderArtMedia(art)}
+          </div>
+        </div>
+
+        ${furniture}
+      `;
+
+      // Painting Thumbnails
+      document.getElementById('art-selector-grid').innerHTML = PAINTINGS.map((p) => {
+        const active = p.id === art.id;
+        return `
+          <button
+            type="button"
+            onclick="selectArtPiece('${p.id}')"
+            class="p-2 rounded-2xl border text-left transition-all cursor-pointer ${
+              active ? 'border-terracotta bg-canvas ring-2 ring-terracotta/20' : 'border-espresso/10 bg-paper hover:bg-canvas'
+            }"
+          >
+            <div class="aspect-[4/3] w-full rounded-lg overflow-hidden mb-1.5 bg-canvas">${renderArtMedia(p)}</div>
+            <p class="text-[11px] font-bold text-espresso truncate">${p.title}</p>
+          </button>
+        `;
+      }).join('');
+
+      // Size Options
+      document.getElementById('art-size-options').innerHTML = art.sizes
+        .map((sz, idx) => {
+          const active = idx === state.artSizeIdx;
+          return `
+            <button
+              type="button"
+              onclick="selectArtSize(${idx})"
+              class="w-full px-4 py-3 rounded-xl border flex items-center justify-between text-xs font-bold transition-all cursor-pointer ${
+                active ? 'bg-espresso text-paper border-espresso' : 'bg-canvas text-espresso border-espresso/12 hover:border-espresso/40'
+              }"
+            >
+              <span>${sz.label}</span>
+              <span class="${active ? 'text-gold' : ''}">${formatNaira(sz.price)}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function addActiveCanvasToVaultBag() {
+      const art = PAINTINGS.find((p) => p.id === state.artId) || PAINTINGS[0];
+      const sizeObj = art.sizes[state.artSizeIdx] || art.sizes[1];
+      addToVaultBag({
+        uid: `${art.id}-${sizeObj.label}-${state.frameFinish}`,
+        name: `${art.title} (${sizeObj.label})`,
+        cat: 'Painting',
+        meta: `By ${art.artist} • ${state.frameFinish.toUpperCase()} Frame`,
+        price: sizeObj.price,
+        image: art.image,
+        swatch: '#C58B2B',
+      });
+    }
+
+    /* =====================================================================
+     * PAGE 4: THE VAULT (FULL CATALOG)
+     * ===================================================================== */
+    function setVaultCategory(cat) {
+      state.vaultCat = cat;
+      renderVaultCatalog();
+    }
+
+    function getFullCatalogItems() {
+      const map = new Map();
+
+      RUNWAY_LOOKS.forEach((look, lIdx) => {
+        look.items.forEach((item) => {
+          if (!map.has(item.id)) {
+            map.set(item.id, {
+              ...item,
+              lookIdx: lIdx,
+              lookNum: look.num,
+              isPainting: false,
+            });
+          }
+        });
+      });
+
+      PAINTINGS.forEach((p) => {
+        map.set(p.id, {
+          id: p.id,
+          cat: 'Painting',
+          name: `${p.title} (${p.sizes[1].label})`,
+          note: `By ${p.artist} • Archival Canvas`,
+          price: p.sizes[1].price,
+          image: p.image,
+          isSvgOnly: p.isSvgOnly,
+          swatch: '#C58B2B',
+          isPainting: true,
+        });
+      });
+
+      return Array.from(map.values());
+    }
+
+    function renderVaultCatalog() {
+      document.querySelectorAll('.vcat-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-vcat') === state.vaultCat;
+        btn.className = active
+          ? 'vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer bg-espresso text-paper border-espresso'
+          : 'vcat-btn px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] border transition-all cursor-pointer bg-paper text-espresso/75 border-espresso/15 hover:border-espresso/40';
+      });
+
+      const all = getFullCatalogItems();
+      const filtered = state.vaultCat === 'ALL' ? all : all.filter((i) => i.cat === state.vaultCat);
+
+      document.getElementById('vault-catalog-grid').innerHTML = filtered
+        .map((item) => {
+          const media = item.isSvgOnly
+            ? buildTerracottaCanvasSVG()
+            : `<img src="${resolveImgSrc(item.image)}" alt="${item.name}" onerror="handleImgError(this, '${item.name.replace(/'/g, '')}', '${item.swatch}')" class="w-full h-full object-cover object-top" />`;
+
+          const crossLink = item.isPainting
+            ? `<button type="button" onclick="jumpToArtSpace('${item.id}')" class="text-[11px] font-bold text-cobalt hover:underline cursor-pointer">Preview in Room ↗</button>`
+            : `<button type="button" onclick="jumpToRunway(${item.lookIdx}, '${item.id}')" class="text-[11px] font-bold text-terracotta hover:underline cursor-pointer">See on Runway ↗</button>`;
+
+          return `
+            <article class="bg-paper rounded-2xl border border-espresso/10 overflow-hidden shadow-card flex flex-col justify-between hover:shadow-boutique transition-shadow">
+              <div>
+                <div class="aspect-[4/4] bg-canvas overflow-hidden">
+                  ${media}
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gold">${item.cat}</span>
+                    ${crossLink}
+                  </div>
+                  <h3 class="font-bold text-sm text-espresso mt-1.5 leading-snug">${item.name}</h3>
+                  <p class="text-xs text-espresso/60 mt-1 line-clamp-2">${item.note}</p>
+                </div>
+              </div>
+              <div class="px-5 pb-5 pt-3 border-t border-espresso/10 flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold text-espresso">${formatNaira(item.price)}</span>
+                <button
+                  type="button"
+                  onclick="addVaultCatalogItem('${item.id}')"
+                  class="px-3.5 py-2 rounded-full bg-espresso hover:bg-terracotta text-paper text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  + Add to Vault Bag
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function addVaultCatalogItem(id) {
+      const item = getFullCatalogItems().find((i) => i.id === id);
+      if (!item) return;
+      addToVaultBag({
+        uid: item.id,
+        name: item.name,
+        cat: item.cat,
+        meta: item.isPainting ? 'Art Spaces Collection' : `Look ${item.lookNum}`,
+        price: item.price,
+        image: item.image,
+        swatch: item.swatch,
+      });
+    }
+
+    function jumpToRunway(lookIdx, itemId) {
+      state.runwayFilter = 'ALL';
+      state.runwayIndex = lookIdx;
+      state.activePinId = itemId;
+      renderRunway();
+      navigateTo('runway');
+    }
+
+    function jumpToArtSpace(artId) {
+      state.artId = artId;
+      renderArtSpaces();
+      navigateTo('art');
+    }
+
+    /* =====================================================================
+     * VAULT BAG DRAWER & ORDER CONFIRMATION
+     * ===================================================================== */
+    function addToVaultBag(entry, silent = false) {
+      const existing = state.vaultBag.find((b) => b.uid === entry.uid);
+      if (existing) existing.qty += 1;
+      else state.vaultBag.push({ ...entry, qty: 1 });
+      renderVaultBag();
+      if (!silent) showToast(`Added "${entry.name}" to Your Vault Bag`);
+    }
+
+    function updateBagQty(uid, delta) {
+      const idx = state.vaultBag.findIndex((b) => b.uid === uid);
+      if (idx === -1) return;
+      state.vaultBag[idx].qty += delta;
+      if (state.vaultBag[idx].qty <= 0) state.vaultBag.splice(idx, 1);
+      renderVaultBag();
+      if (!document.getElementById('edit-drawer').classList.contains('translate-x-full')) {
+        renderEditDrawer();
+      }
+    }
+
+    function removeBagItem(uid) {
+      state.vaultBag = state.vaultBag.filter((b) => b.uid !== uid);
+      renderVaultBag();
+      if (!document.getElementById('edit-drawer').classList.contains('translate-x-full')) {
+        renderEditDrawer();
+      }
+    }
+
+    function toggleVaultBag(open) {
+      const backdrop = document.getElementById('bag-backdrop');
+      const drawer = document.getElementById('bag-drawer');
+      if (open) {
+        renderVaultBag();
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    function renderVaultBag() {
+      const totalQty = state.vaultBag.reduce((s, i) => s + i.qty, 0);
+      const subtotal = state.vaultBag.reduce((s, i) => s + i.price * i.qty, 0);
+      const freeThreshold = 500000;
+
+      document.getElementById('header-bag-count').textContent = totalQty;
+      document.getElementById('bag-item-count').textContent = `${totalQty} ${totalQty === 1 ? 'piece' : 'pieces'} curated`;
+      document.getElementById('bag-subtotal').textContent = formatNaira(subtotal);
+      document.getElementById('place-order-btn').disabled = totalQty === 0;
+
+      // Express delivery bar
+      const pct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
+      document.getElementById('bag-shipping-bar').style.width = `${pct}%`;
+
+      if (subtotal >= freeThreshold) {
+        document.getElementById('bag-shipping-msg').textContent = '✦ Complimentary Vault Express Delivery unlocked!';
+        document.getElementById('bag-shipping-fee').textContent = 'FREE';
+      } else {
+        const diff = freeThreshold - subtotal;
+        document.getElementById('bag-shipping-msg').textContent = `Add ${formatNaira(diff)} more for complimentary Vault express delivery`;
+        document.getElementById('bag-shipping-fee').textContent = subtotal === 0 ? '—' : formatNaira(15000);
+      }
+
+      const listEl = document.getElementById('bag-items-list');
+      if (totalQty === 0) {
+        listEl.innerHTML = `
+          <div class="py-16 text-center px-4">
+            <p class="font-editorial text-2xl font-semibold text-espresso">Your Vault Bag is empty</p>
+            <p class="text-xs text-espresso/60 mt-2">Explore the Runway, Beadwork &amp; Bags, or Art Spaces to begin curating.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.vaultBag
+        .map(
+          (item) => `
+          <div class="p-3.5 rounded-2xl bg-canvas border border-espresso/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-14 rounded-xl overflow-hidden shrink-0 border border-espresso/10 bg-paper">
+                <img
+                  src="${resolveImgSrc(item.image)}"
+                  alt="${item.name}"
+                  onerror="handleImgError(this, '${item.cat}', '${item.swatch}')"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-espresso truncate">${item.name}</p>
+                <p class="text-[11px] text-espresso/55 truncate">${item.meta}</p>
+                <p class="text-xs font-extrabold text-espresso mt-1">${formatNaira(item.price * item.qty)}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateBagQty('${item.uid}', -1)" class="w-7 h-7 rounded-full bg-paper border border-espresso/15 text-xs font-bold hover:bg-espresso hover:text-paper transition-colors cursor-pointer">−</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="updateBagQty('${item.uid}', 1)" class="w-7 h-7 rounded-full bg-paper border border-espresso/15 text-xs font-bold hover:bg-espresso hover:text-paper transition-colors cursor-pointer">+</button>
+              <button type="button" onclick="removeBagItem('${item.uid}')" aria-label="Remove item" class="ml-1 text-espresso/40 hover:text-terracotta text-xs font-bold cursor-pointer">✕</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function placeVaultOrder() {
+      const totalQty = state.vaultBag.reduce((s, i) => s + i.qty, 0);
+      const subtotal = state.vaultBag.reduce((s, i) => s + i.price * i.qty, 0);
+      const ref = `ZV-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      document.getElementById('order-summary-card').innerHTML = `
+        <div class="flex justify-between"><span class="text-espresso/60">Order Reference</span><span class="font-extrabold text-espresso">${ref}</span></div>
+        <div class="flex justify-between"><span class="text-espresso/60">Curated Pieces</span><span class="font-bold text-espresso">${totalQty}</span></div>
+        <div class="flex justify-between pt-2 border-t border-espresso/10 text-sm"><span class="font-bold text-espresso">Total Paid</span><span class="font-extrabold text-terracotta">${formatNaira(subtotal)}</span></div>
+      `;
+
+      toggleVaultBag(false);
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      state.vaultBag = [];
+      renderVaultBag();
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      showToast('Thank you for shopping at ZURI VAULT!');
+    }
+
+    /* =====================================================================
+     * LOCAL PHOTO LOADER MODAL
+     * ===================================================================== */
+    function openPhotoLoaderModal() {
+      const m = document.getElementById('photo-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePhotoLoaderModal() {
+      const m = document.getElementById('photo-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function handleLocalPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      files.forEach((file) => {
+        localPhotoOverrides[file.name] = URL.createObjectURL(file);
+      });
+      const status = document.getElementById('photo-bind-status');
+      status.textContent = `✓ Attached ${files.length} photo(s) to the live preview!`;
+      status.classList.remove('hidden');
+
+      renderRunway();
+      renderBeadworkPage();
+      renderArtSpaces();
+      renderVaultCatalog();
+      renderVaultBag();
+      showToast(`Attached ${files.length} local photo(s) to ZURI VAULT`);
+    }
+
+    /* =====================================================================
+     * NON-BLOCKING TOAST HELPER
+     * ===================================================================== */
+    function showToast(message) {
+      const bar = document.getElementById('toast-bar');
+      bar.textContent = message;
+      bar.classList.remove('opacity-0');
+      clearTimeout(window._zvToast);
+      window._zvToast = setTimeout(() => bar.classList.add('opacity-0'), 2600);
+    }
+
+    /* =====================================================================
+     * INITIALIZE APPLICATION
+     * ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRunway();
+      renderBeadworkPage();
+      renderArtSpaces();
+      renderVaultCatalog();
+      renderVaultBag();
+      navigateTo('runway');
+    });
+  </script>
+</body>
+</html>
